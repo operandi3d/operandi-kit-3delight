@@ -1,0 +1,6 @@
+# Build output: HydraNSI's sources and build, the laid-out plug-ins and
+# the packages. None of it is committed; scripts/build.sh makes it.
+/build/
+/dist/
+/kit/delight/usd-plugins/
+.DS_Store

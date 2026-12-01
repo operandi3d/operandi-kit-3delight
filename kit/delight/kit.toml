@@ -1,0 +1,60 @@
+# The 3Delight kit for Operandi: adds 3Delight to the renderers of
+# Operandi's bundled Hydra kit, as "3Delight (Hydra)".
+#
+# The kit carries only HydraNSI, 3Delight's Hydra render delegate (open
+# source, Apache-2.0), built by scripts/build.sh into usd-plugins/, with
+# the OSL shaders HydraNSI ships in source form, compiled. 3Delight itself
+# is never in this kit: each user installs it from its maker (a free
+# download), and Operandi finds it (Preferences > Rendering > Renderer
+# Libraries > 3Delight Folder). Operandi's Hydra helper loads 3Delight's
+# library from there before the plug-in, so nothing here names a path on
+# the machine it was built on.
+
+# The id is "delight", not "3delight": kit ids start with a letter. It
+# names the package (delight-<version>-<platform>.opkit) and the folder
+# the kit installs to.
+[kit]
+id = "delight"
+name = "3Delight"
+version = "0.1.0"
+api_version = 3
+licence = "Apache-2.0"
+authors = ["The Operandi contributors"]
+description = "Renders with 3Delight through Operandi's Hydra kit. 3Delight itself isn't included: install it from 3delight.com (free, up to 12 cores, commercial use allowed), then check Preferences > Rendering > 3Delight Folder."
+homepage = "https://github.com/operandi3d/operandi-kit-3delight"
+
+# The Hydra kit's helper registers these plug-ins (docs/KITS.md, "Hydra
+# plug-ins" in Operandi).
+[hydra]
+plugins = "usd-plugins"
+
+# 3Delight's own library. HydraNSI calls it through NSI's C interface,
+# looked up at run time, so any 3Delight 2.9 works; built and tested with
+# 2.9.220. The version sits after the text of its crash message.
+[[hydra.library]]
+name = "3Delight"
+pref = "delight_folder"
+file = { macos = "lib/lib3delight.dylib", linux = "lib/lib3delight.so", windows = "bin/3Delight.dll" }
+version_marker = "Received signal %d (%s). "
+built_for = "2.9"
+
+[hydra.library.search]
+# The installer's folder (one per version on Linux and Windows), and the
+# places 3Delight's own instructions suggest.
+macos = [
+    "/Applications/3Delight",
+    "/Applications/3Delight*",
+    "/Applications/Graphics/3Delight*",
+    "~/Applications/3Delight*",
+]
+linux = [
+    "/opt/3delight*",
+    "/opt/3Delight*",
+    "/usr/local/3delight*",
+    "~/3delight*",
+    "~/software/3delight*",
+]
+windows = [
+    "C:/Program Files/3Delight*",
+    "~/3Delight*",
+]
