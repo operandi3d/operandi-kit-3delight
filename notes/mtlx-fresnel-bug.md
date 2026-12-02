@@ -85,3 +85,19 @@ evaluated, but its Fresnel factor is always 1.
   generated network.
 - Diffuse (`base_color`) and light intensities match a reference path
   tracer (Cycles) once the extra specular is subtracted.
+
+## Not a light-sampling artefact
+
+- The extra reflection is the same with no environment at all (one
+  distant light): it isn't the dome light counted twice.
+- Under a uniform white environment of radiance 1.0 (64x64, 32
+  shading samples), OpenPBR planes give:
+
+| Plane                          | Cycles (expected) | 3Delight | 3Delight, `nsi:global:simplelighting` on |
+|--------------------------------|-------------------|----------|------------------------------------------|
+| black dielectric, IOR 1.5      | 0.039             | 1.00     | 0.00                                     |
+| grey 0.5 dielectric, IOR 1.5   | ~0.52             | 1.50     | 0.50                                     |
+| metal, base_color 0.9          | ~0.9              | 1.00     | 0.00                                     |
+
+  Simple Lighting removes the specular lobe altogether (metal renders
+  black), so it hides the problem rather than fixing it.
