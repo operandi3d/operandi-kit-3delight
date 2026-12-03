@@ -16,7 +16,7 @@
 [kit]
 id = "delight"
 name = "3Delight"
-version = "0.1.1"
+version = "0.1.2"
 api_version = 3
 licence = "Apache-2.0"
 authors = ["The Operandi contributors"]
@@ -24,7 +24,7 @@ description = "Renders with 3Delight through Operandi's Hydra kit. 3Delight itse
 homepage = "https://github.com/operandi3d/operandi-kit-3delight"
 # Shown in Operandi's install and Turn On Kit dialogs (kit.toml `notice`,
 # Operandi December 2026; older Operandi releases refuse the field).
-notice = "3Delight currently renders materials too shiny (a bug in 3Delight's MaterialX shaders that ignores how reflective a surface should be). We've reported it to 3Delight's makers; it will look right once they fix it."
+notice = "3Delight currently renders materials too shiny (a bug in 3Delight's MaterialX shaders that ignores how reflective a surface should be). It will look right once 3Delight's makers fix it."
 
 # The Hydra kit's helper registers these plug-ins (docs/KITS.md, "Hydra
 # plug-ins" in Operandi).
