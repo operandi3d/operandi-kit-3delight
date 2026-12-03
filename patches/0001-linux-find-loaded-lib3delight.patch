@@ -1,0 +1,60 @@
+Linux: find the lib3delight.so Operandi has already loaded (sets DELIGHT
+when unset), since 3Delight's library has no SONAME and HydraNSI's
+dlopen("lib3delight.so") would otherwise miss it.
+
+
+diff --git a/hdNSI/utils.cpp b/hdNSI/utils.cpp
+index 7a219d6..5d1b536 100644
+--- a/hdNSI/utils.cpp
++++ b/hdNSI/utils.cpp
+@@ -4,6 +4,50 @@
+ #include <pxr/base/arch/symbols.h>
+ #include <pxr/base/tf/stringUtils.h>
+ 
++#ifdef __linux__
++#include <link.h>
++
++#include <cstdlib>
++#include <cstring>
++#include <string>
++
++namespace {
++/*
++	Operandi (the Hydra kit's helper) loads the user's lib3delight.so by
++	its full path before this plug-in. That library has no SONAME, so
++	NSI::DynamicAPI's dlopen("lib3delight.so") doesn't find the copy
++	already loaded and the renderer reports itself unsupported. When
++	DELIGHT isn't set, point it at the loaded copy's install: DynamicAPI
++	then opens that same file, which dlopen recognises.
++*/
++int FindLoaded3Delight(dl_phdr_info *info, size_t, void *out)
++{
++	const char *name = info->dlpi_name;
++	const char *leaf = name ? std::strrchr(name, '/') : nullptr;
++	if (!leaf || std::strcmp(leaf, "/lib3delight.so") != 0)
++		return 0;
++	*static_cast<std::string*>(out) = std::string(name, leaf - name);
++	return 1;
++}
++
++struct SetDelightFromLoadedLibrary
++{
++	SetDelightFromLoadedLibrary()
++	{
++		const char *delight = std::getenv("DELIGHT");
++		if (delight && delight[0])
++			return;
++		std::string lib_dir; /* <install>/lib */
++		dl_iterate_phdr(FindLoaded3Delight, &lib_dir);
++		const size_t slash = lib_dir.rfind('/');
++		if (slash == std::string::npos)
++			return;
++		setenv("DELIGHT", lib_dir.substr(0, slash).c_str(), 0);
++	}
++} theSetDelightFromLoadedLibrary;
++}
++#endif
++
+ PXR_NAMESPACE_OPEN_SCOPE
+ 
+ #ifdef NSI_LIBRARY_RELATIVE_PATH

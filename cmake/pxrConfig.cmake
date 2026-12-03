@@ -11,7 +11,12 @@ endif()
 
 set(_usd "${LIBRARY_PACK}/usd")
 find_library(PXR_USD_MS NAMES usd_ms PATHS "${_usd}/lib" NO_DEFAULT_PATH REQUIRED)
+# Python's headers: python/include/python3.X on macOS and Linux,
+# python/3XX/include on Windows.
 file(GLOB _python_include LIST_DIRECTORIES true "${LIBRARY_PACK}/python/include/python3*")
+if(NOT _python_include)
+	file(GLOB _python_include LIST_DIRECTORIES true "${LIBRARY_PACK}/python/3*/include")
+endif()
 
 # PXR_VERSION as OpenUSD's own config gives it (2608 for 0.26.08).
 file(STRINGS "${_usd}/include/pxr/pxr.h" _pxr_h REGEX "define PXR_(MAJOR|MINOR|PATCH)_VERSION")

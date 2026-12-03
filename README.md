@@ -20,7 +20,9 @@ to 12 cores and allows commercial use. Operandi finds it and loads it.
    on.
 3. Check **Preferences > Rendering > Renderer Libraries > 3Delight
    Folder**. Operandi looks in the usual install places
-   (`/Applications/3Delight` on macOS); choose the folder yourself if
+   (`/Applications/3Delight` on macOS, `/opt/3delight-<version>/Linux-x86_64`
+   or `~/software/3delight-<version>/Linux-x86_64` on Linux,
+   `C:\Program Files\3Delight` on Windows); choose the folder yourself if
    3Delight is somewhere else (the folder with `lib/lib3delight.dylib`,
    `lib/lib3delight.so` or `bin\3Delight.dll`).
 
@@ -59,8 +61,10 @@ use (`operandi-tests/hydra-helper-mtlx-version.patch`): without that,
 HydraNSI assumes MaterialX 1.38, which has no OpenPBR, and surfaces
 render black.
 
-macOS (Apple silicon) is tested; Linux follows the same steps (not yet
-tried); Windows needs its own build steps (not written yet).
+Built and tested on macOS (Apple silicon), Linux (x86_64, needs
+`patchelf`) and Windows (x64, from Git Bash with Visual Studio's C++
+build tools, like Operandi's own Windows build), each with 3Delight
+2.9.220.
 
 ## Licence
 

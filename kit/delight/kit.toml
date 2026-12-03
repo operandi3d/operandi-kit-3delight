@@ -50,7 +50,12 @@ macos = [
     "/Applications/Graphics/3Delight*",
     "~/Applications/3Delight*",
 ]
+# 3Delight's Linux install script puts it in <prefix>/3delight-<version>/Linux-x86_64.
 linux = [
+    "/opt/3delight*/Linux-x86_64",
+    "/usr/local/3delight*/Linux-x86_64",
+    "~/3delight*/Linux-x86_64",
+    "~/software/3delight*/Linux-x86_64",
     "/opt/3delight*",
     "/opt/3Delight*",
     "/usr/local/3delight*",
